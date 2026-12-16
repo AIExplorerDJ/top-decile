@@ -505,3 +505,619 @@ const PHASES = [
  {id:'sum28',name:'Summer 2028 — The Career Summer', start:'2028-06-16', end:'2028-08-14', cf:1700, lc:2000, acR:1500, note:'THE PPO VEHICLE. Corporate SDE/AI internship or top research internship.'},
  {id:'sem7', name:'Semester 7 — Placement Season', start:'2028-08-15', end:'2029-01-15', cf:1700, lc:2000, acR:1500, note:'Campus + off-campus loops · HLD mastery · DDIA · workshop paper draft.'},
  {id:'sem8', name:'Semester 8 — Convert & Graduate', start:'2029-01-16', end:'2029-08-15', cf:1700, lc:2000, acR:1500
+  , note:'Internship/PPO semester · FYP defended · graduate 9.7+ with the full profile.'}
+];
+const GRAD = new Date('2029-08-15');
+function phaseNow(){ const n=new Date(); for(const p of PHASES){ if(n>=new Date(p.start)&&n<=new Date(p.end)) return p; } return n<new Date(PHASES[0].start)?PHASES[0]:PHASES[PHASES.length-1]; }
+
+/* ---------- static content ---------- */
+const ROADMAP = [
+ {ph:'PRE', title:'Pre-Launch — Exams + Applications', date:'Dec 16 2026 → Jan 15 2027', tag:'Micro-tasks only',
+  items:['<b>Today:</b> ETH SSRF call made · check Microsoft Explore India + Viterbi postings · open JNCASR form',
+         '<b>By Jan 10:</b> JNCASR SRFP submitted (₹500, closes Jan 15) · Resume v1 done · first OSS PR merged',
+         '<b>During exams:</b> 5 personalized outreach drafts · 2–3 professor papers read · Sem-3 post-mortem',
+         '<b>Jan–Feb:</b> Summer of Bitcoin 2027 apps (~Feb) — only if Bitcoin genuinely pulls you; otherwise park it',
+         'Rule: nothing costs marks. 20–30 min slots on light days only.']},
+ {ph:'S4', title:'Semester 4 — Foundations & GSoC', date:'Jan 16 → Jun 15 2027', tag:'DP · Kilometre v2 · GSoC',
+  items:['<b>Outcome 1:</b> GSoC/LFX acceptance or 15+ merged OSS PRs (mentor contact = biggest factor)',
+         '<b>Outcome 2:</b> CF 1400+ · DP mastered · CSES Intro + DP done · ~120 quality problems',
+         '<b>Outcome 3:</b> Kilometre v2 rebuilt from scratch, zero AI generation — deployed, tested, documented',
+         'Feb: LFX 3–16 · GSoC orgs list 18 Feb · first merged PR · IIT-H SURE window',
+         'Mar: <b>GSoC apply 15–30 (submit ~25)</b> · CIE1 ramp · IIT Delhi SRF / SPARK',
+         'Apr–May: build month · reproduction study #1 · CIE2 · GSoC results Apr 29 · deploy Kilometre',
+         'Jun 1–15: end-sems — academics only. Exit: can build+deploy a tested auth API unaided']},
+ {ph:'S27', title:'Summer 2027 — The Leverage Summer', date:'Jun 15 → Aug 1 2027', tag:'8–10 hrs/day',
+  items:['Best case: GSoC coding period (started May 24) or LFX summer term or negotiated research internship',
+         'Worst case (pre-planned): self-directed Research Sprint — reproduction study + public write-up',
+         'Kilometre hardening · CF push to 1450 · this artifact supercharges every Summer-28 application',
+         'Vacation rhythm: DSA 3h morning → project 4h → learning 1.5h → outreach 1h → evening contest']},
+ {ph:'S5', title:'Semester 5 — Specialist & ML Foundations', date:'Aug 2027 → Jan 15 2028', tag:'CF 1600 · ICPC · Summer-28 apps',
+  items:['<b>Outcome 1:</b> Summer-2028 internship secured (corporate or Mitacs/ETH/EPFL/IIT)',
+         '<b>Outcome 2:</b> CF 1600 Specialist · LC 1850 · ICPC regionals with a committed MSRIT team (form by Sept!)',
+         '<b>Outcome 3:</b> ML foundations done · Verdant v2 with real eval harness + quantified vs-baseline table',
+         'Sep: Mitacs Globalink (~AICTE track, 85%+ bar) · Microsoft SWE-intern posting watch',
+         'Oct–Nov: Science Academies SRFP 2028 · EPFL · ETH SSRF opens Nov 1 · Google Student Researcher watch',
+         'Dec: ETH deadline ~mid-Dec · ICPC regionals · 40–50 outreach batch #2 with reproduction artifact']},
+ {ph:'S6', title:'Semester 6 — LLM Systems & Interview Engine', date:'Jan 16 → Jun 15 2028', tag:'Interview mode ON',
+  items:['<b>Outcome 1:</b> Interview-ready DSA — LC 1950+, patterns automatic, 2 mediums in 60 min',
+         '<b>Outcome 2:</b> DL/LLM-systems competence — Karpathy Zero-to-Hero, RAG with real evaluation, agents + MCP',
+         '<b>Outcome 3:</b> Research collaboration → paper go/no-go by June 2028',
+         'LLD fluent (10+ exercises) · HLD begins (1 case study/week) · flagship #3: mini distributed job-queue',
+         'Feb–Apr: Summer-28 internship interviews · KAIST KAI-X · IIT windows (if dates fit MSRIT policy)',
+         'Jun: Flipkart GRiD 10.0 → 3rd-years shortlisted for summer internship interviews']},
+ {ph:'S28', title:'Summer 2028 — The Career Summer', date:'Jun 15 → Aug 14 2028', tag:'THE PPO VEHICLE',
+  items:['Highest-stakes period of the plan — this is why Semesters 4–6 exist',
+         'Target: corporate SDE/AI-engineering internship (PPO pipeline) or top research internship',
+         'Fallback: 25-startup outreach (Bengaluru advantage) + flagship #3 completion + placement-mode switch',
+         'Ask the PPO question in week one: performance-based or quota?']},
+ {ph:'S7', title:'Semester 7 — Placement Season', date:'Aug 2028 → Jan 15 2029', tag:'Convert the profile',
+  items:['<b>Outcome 1:</b> Placement offers — campus (season starts ~Aug–Sep) + off-campus loops',
+         '<b>Outcome 2:</b> HLD mastery — 8–10 systems designed end-to-end · DDIA capstone read',
+         '<b>Outcome 3:</b> Workshop paper submission window (ACL/EMNLP/NeurIPS WS, COMAD, ICON)',
+         'Weekly: 2 DSA + 1 LLD + 1 core-CS mocks · OA simulations ×2 · STAR stories polished',
+         'Watch: Amazon 2029-batch 6-month intern posting (~mid-2028, Jan–Jun 2029 start — fits Sem 8)',
+         'Academics: pre-learn CIE material early — placement season eats time']},
+ {ph:'S8', title:'Semester 8 — Convert & Graduate', date:'Jan → Oct 2029', tag:'Finish line',
+  items:['Offer converted (PPO or placed) · FYP = Verdant research continuation or flagship #3 formalized',
+         'Light maintenance: 1 contest/week, DDIA re-read, interview drills',
+         'Exit: CGPA ≥ 9.7 final · portfolio frozen and clean · alumni network activated',
+         'Optional research path: Microsoft Research India RF applications ~Jan–Feb']}
+];
+const DEADLINES = [
+ {d:'2027-01-15', n:'JNCASR SRFP — submit (₹500)', t:'hard'},
+ {d:'2027-02-01', n:'Summer of Bitcoin 2027 applications open (pattern)', t:'watch'},
+ {d:'2027-02-03', n:'LFX/CNCF T1 applications open', t:'watch'},
+ {d:'2027-02-16', n:'LFX/CNCF T1 applications close', t:'hard'},
+ {d:'2027-02-18', n:'GSoC 2027 org list publishes — contact mentors', t:'hard'},
+ {d:'2027-02-28', n:'IIT-H SURE window (2026 pattern)', t:'watch'},
+ {d:'2027-03-08', n:'CIE 1 — ramp tech down 1 week prior', t:'hard'},
+ {d:'2027-03-15', n:'GSoC applications open — submit by Mar 25 · SoB apps close (pattern)', t:'hard'},
+ {d:'2027-04-15', n:'GSSoC 2027 contributor registration (pattern)', t:'watch'},
+ {d:'2027-04-29', n:'GSoC 2027 results', t:'hard'},
+ {d:'2027-05-08', n:'CIE 2', t:'hard'},
+ {d:'2027-05-24', n:'GSoC coding begins (tell mentor about June exams)', t:'hard'},
+ {d:'2027-06-01', n:'End-semester exams (to Jun 15)', t:'hard'},
+ {d:'2027-06-15', n:'Summer execution begins', t:'hard'},
+ {d:'2027-06-19', n:'Flipkart GRiD 9.0 registration (pattern)', t:'watch'},
+ {d:'2027-09-01', n:'Mitacs Globalink 2028 window (pattern)', t:'watch'},
+ {d:'2027-09-18', n:'Microsoft SWE-intern Summer-28 posting (pattern)', t:'watch'},
+ {d:'2027-10-15', n:'Science Academies SRFP 2028 window', t:'watch'},
+ {d:'2027-11-01', n:'ETH SSRF 2028 + EPFL + Google Student Researcher windows', t:'watch'},
+ {d:'2027-12-01', n:'ICPC regionals', t:'hard'},
+ {d:'2027-12-16', n:'ETH SSRF 2028 deadline (pattern)', t:'hard'},
+ {d:'2028-01-19', n:'KAIST KAI-X 2028 window (pattern)', t:'watch'},
+ {d:'2028-02-01', n:'Summer-2028 corporate interviews begin', t:'watch'},
+ {d:'2028-06-15', n:'Summer 2028 internship starts — the PPO vehicle', t:'hard'},
+ {d:'2028-08-15', n:'Campus placement season opens', t:'hard'},
+ {d:'2029-08-15', n:'GRADUATION 🎓', t:'hard'}
+];
+const KPI = [
+ ['CF rating','1400','1600','1650+','stable'],
+ ['AtCoder rating','1000','1250','1400','1500'],
+ ['LC rating / solved','1700 / ~250','1850 / ~350','1950 / 450+','maintenance'],
+ ['Contest upsolve rate','≥80%','≥80%','≥70%','—'],
+ ['Merged OSS PRs','3–5','2/mo','1/mo','—'],
+ ['Flagship milestone','Kilometre shipped','Verdant v2','Flagship #3','all polished'],
+ ['Papers read (cum.)','10','25','40','50'],
+ ['Outreach sent / replies','25 / ≥3','50 / ≥8','—','—'],
+ ['Applications submitted','6+','8+','10+','loops'],
+ ['SGPA','≥9.8','≥9.8','≥9.8','≥9.7']
+];
+const RISKS = [
+ ['No GSoC selection','The PRs still count — pivot to LFX summer term + professor-led remote research + Kilometre hardening. Re-attempt 2028 with contributor experience.'],
+ ['No summer-2027 internship','Execute the self-directed Research Sprint: reproduction study + public write-up. A structured summer you control beats a scattered one you don\u2019t.'],
+ ['Outreach silence','After 25 quality emails + follow-ups with <3 replies: get an MSRIT professor to introduce you, target younger faculty, target NIT/IIIT labs.'],
+ ['DSA plateau ~1350','Diagnose: speed (virtual contests) vs knowledge (next ladder topic) vs strategy (post-mortems). A plateau broken once stays broken.'],
+ ['Projects overrun','Timebox every milestone. Ship v2 at 80% rather than perfect at 100%. The completion checklist is the definition of done.'],
+ ['Burnout','Rest rules are KPIs, not luxuries. One full rest evening/week. Never <7h sleep two nights running.']
+];
+const QUOTES = [
+ ['Discipline is choosing between what you want now and what you want most.','Abraham Lincoln'],
+ ['You don\u2019t have to be great to start, but you have to start to be great.','Zig Ziglar'],
+ ['The expert was once a beginner who refused to give up.','Unknown'],
+ ['Hard work beats talent when talent doesn\u2019t work hard.','Tim Notke'],
+ ['One day or day one. You decide.','Unknown'],
+ ['Rating is just consistency, compounded.','The Grind'],
+ ['Don\u2019t count the days. Make the days count.','Muhammad Ali'],
+ ['Small daily improvements are the key to staggering long-term results.','Robin Sharma'],
+ ['If it doesn\u2019t challenge you, it won\u2019t change you.','Fred DeVito'],
+ ['Success is the sum of small efforts repeated day in and day out.','Robert Collier'],
+ ['The difference between ordinary and extraordinary is that little extra.','Jimmy Johnson'],
+ ['Fall seven times, stand up eight.','Japanese Proverb'],
+ ['A year from now you may wish you had started today.','Karen Lamb'],
+ ['Every submission is a rep. Every rep counts.','The Grind'],
+ ['Motivation gets you started. Habit keeps you going.','Jim Ryun'],
+ ['The best time to plant a tree was 20 years ago. The second best time is now.','Chinese Proverb'],
+ ['Do something today that your future self will thank you for.','Sean Patrick Flanery'],
+ ['Problems are not stop signs, they are guidelines.','Robert Schuller'],
+ ['Amateurs wait for motivation. Professionals build systems.','The Grind'],
+ ['The pain of discipline is far less than the pain of regret.','Unknown']
+];
+const BADGES = [
+ {d:3,e:'🥉',n:'Kindling',desc:'3-day streak'},{d:7,e:'🔥',n:'Week Warrior',desc:'7-day streak'},
+ {d:14,e:'⚡',n:'Fortnight Force',desc:'14-day streak'},{d:30,e:'💎',n:'Monthly Machine',desc:'30-day streak'},
+ {d:60,e:'👑',n:'Diamond Grinder',desc:'60-day streak'},{d:100,e:'🏆',n:'Centurion',desc:'100-day streak'}
+];
+const LEVELS = [
+ {xp:0,n:'Novice'},{xp:60,n:'Apprentice'},{xp:180,n:'Grinder'},{xp:400,n:'Contender'},
+ {xp:750,n:'Specialist-in-Training'},{xp:1200,n:'Rising Star'},{xp:1800,n:'Vanguard'},{xp:2600,n:'Top Decile'}
+];
+
+/* ---------- activity state ---------- */
+let ACT = {days:{}, cf:null, lc:null, ac:null, loaded:false, streak:0, longest:0, todayCount:0, todayHas:false, today:{cf:0,lc:0,ac:0}};
+
+/* ============================================================
+   FETCHERS
+   ============================================================ */
+const PROXIES=[u=>u,
+  u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
+  u=>'https://corsproxy.io/?url='+encodeURIComponent(u),
+  u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)];
+async function jpx(u){ let err; for(const p of PROXIES){ try{ return await j(p(u)); }catch(e){ err=e; } } throw err||new Error('fetch failed'); }
+
+async function pullCF(){
+  const h = encodeURIComponent(CFG.cf);
+  const [info, hist, subs] = await Promise.all([
+    j(`https://codeforces.com/api/user.info?handles=${h}`),
+    j(`https://codeforces.com/api/user.rating?handle=${h}`),
+    j(`https://codeforces.com/api/user.status?handle=${h}&from=1&count=10000`)
+  ]);
+  if(info.status!=='OK') throw new Error(info.comment||'user not found');
+  const u = info.result[0];
+  const hp = hist.status==='OK' ? hist.result.map(x=>({t:x.ratingUpdateTimeSeconds*1000, r:x.newRating})) : [];
+  const seen=new Set(), days={};
+  if(subs.status==='OK'){
+    for(const s of subs.result){
+      if(s.verdict!=='OK') continue;
+      const pid = s.problem.contestId+'-'+s.problem.index;
+      if(seen.has(pid)) continue;
+      seen.add(pid);
+      const k = dkey(s.creationTimeSeconds*1000);
+      (days[k]=days[k]||{cf:0,lc:0,ac:0}).cf++;
+    }
+  }
+  return {rating:u.rating||0, maxRating:u.maxRating||0, rank:u.rank||'unrated', hist:hp, days};
+}
+async function pullLC(){
+  const u = encodeURIComponent(CFG.lc), base='https://leetcode-stats.tashif.codes/'+u;
+  const sum = await j(base);
+  const d = Object.assign({}, sum, (sum.data||{}));
+  if(d.totalSolved===undefined && d.currentRating===undefined) throw new Error('no data');
+  let histRaw=[], daily=[];
+  try{
+    const con = await j(base+'/contests');
+    histRaw = (con.data&&con.data.history) || con.history || [];
+  }catch(e){}
+  try{
+    const heat = await j(base+'/heatmap');
+    daily = (heat.data&&heat.data.dailyContributions) || heat.dailyContributions || [];
+  }catch(e){}
+  const days={};
+  if(daily.length){
+    for(const c of daily){ if(c.count>0) (days[c.date]=days[c.date]||{cf:0,lc:0,ac:0}).lc += c.count; }
+  } else if(d.submissionCalendar){
+    for(const ts in d.submissionCalendar){
+      const n = +d.submissionCalendar[ts];
+      if(n>0){ const k=dkey(+ts*1000); (days[k]=days[k]||{cf:0,lc:0,ac:0}).lc += n; }
+    }
+  }
+  const hp = histRaw.map(x=>({t:((x.timestamp||Math.floor(new Date(x.date).getTime()/1000)))*1000, r:x.rating}))
+                  .filter(p=>p.r!==undefined&&p.r!==null);
+  return {rating:d.currentRating||0, solved:d.totalSolved||0, total:d.totalQuestions||0, acc:d.acceptanceRate||0,
+    e:(d.byDifficulty&&d.byDifficulty.easy!==undefined)?d.byDifficulty.easy:(d.easySolved||0),
+    m:(d.byDifficulty&&d.byDifficulty.medium!==undefined)?d.byDifficulty.medium:(d.mediumSolved||0),
+    h:(d.byDifficulty&&d.byDifficulty.hard!==undefined)?d.byDifficulty.hard:(d.hardSolved||0),
+    hist:hp, days};
+}
+async function pullAC(){
+  const h = CFG.ac, he = encodeURIComponent(h);
+  /* rating history — atcoder.jp has no CORS, so try direct then proxies */
+  let hist=[];
+  try{
+    const raw = await jpx(`https://atcoder.jp/users/${he}/history/json`);
+    if(Array.isArray(raw)) hist = raw.filter(x=>x.IsRated&&x.NewRating>0)
+      .map(x=>({t:new Date(x.StartTime).getTime(), r:x.NewRating}));
+  }catch(e){}
+  const info = await j(`https://kenkoooo.com/atcoder/atcoder-api/v3/user_info?user=${he}&rivals=`);
+  if(info.accepted_count===undefined) throw new Error('user not found');
+  await sleep(1100);
+  const from = Math.floor((Date.now()-366*864e5)/1000);
+  const subs=[]; let cursor=from;
+  while(true){
+    const page = await j(`https://kenkoooo.com/atcoder/atcoder-api/v3/user/submissions?user=${he}&from_second=${cursor}`);
+    if(!Array.isArray(page)||page.length===0) break;
+    subs.push(...page);
+    if(page.length<500) break;
+    cursor = page[page.length-1].epoch_second+1;
+    await sleep(1100);
+  }
+  const seen=new Set(), days={};
+  for(const s of subs){
+    if(s.result!=='AC') continue;
+    if(seen.has(s.problem_id)) continue;
+    seen.add(s.problem_id);
+    const k=dkey(s.epoch_second*1000);
+    (days[k]=days[k]||{cf:0,lc:0,ac:0}).ac++;
+  }
+  const rating = hist.length?hist[hist.length-1].r:0;
+  const maxRating = hist.length?Math.max(...hist.map(p=>p.r)):0;
+  return {rating, maxRating, ac:info.accepted_count||0, points:info.rated_point_sum||0, hist, days};
+}
+
+/* ---------- merge + streaks ---------- */
+function buildDays(){
+  ACT.days={};
+  const merge = d => { if(!d) return; for(const k in d){ const t=ACT.days[k]||{cf:0,lc:0,ac:0}; t.cf+=d[k].cf||0; t.lc+=d[k].lc||0; t.ac+=d[k].ac||0; ACT.days[k]=t; } };
+  if(ACT.cf) merge(ACT.cf.days);
+  if(ACT.lc) merge(ACT.lc.days);
+  if(ACT.ac) merge(ACT.ac.days);
+  const tk = dkey(Date.now());
+  ACT.today = ACT.days[tk]||{cf:0,lc:0,ac:0};
+  ACT.todayCount = (ACT.today.cf||0)+(ACT.today.lc||0)+(ACT.today.ac||0);
+  ACT.todayHas = ACT.todayCount>0;
+}
+function computeStreaks(){
+  const days=ACT.days;
+  const tot = x => (x?(x.cf||0)+(x.lc||0)+(x.ac||0):0);
+  const has = dd => tot(days[dkey(dd.getTime())])>0;
+  let cur=0; const d=new Date(); d.setHours(0,0,0,0);
+  if(!has(d)) d.setDate(d.getDate()-1);
+  while(has(d)){ cur++; d.setDate(d.getDate()-1); }
+  let best=0, run=0, prevK=null;
+  for(const k of Object.keys(days).sort()){
+    if(tot(days[k])>0){
+      run = (prevK && (new Date(k)-new Date(prevK))===864e5) ? run+1 : 1;
+      if(run>best) best=run;
+      prevK=k;
+    }
+  }
+  ACT.streak=cur; ACT.longest=Math.max(best,cur);
+}
+
+/* ============================================================
+   RENDERERS
+   ============================================================ */
+function setBar(barId,pctId,cur,base,target){
+  const pct = Math.max(0,Math.min(100,Math.round((cur-base)/(target-base)*100)));
+  setTimeout(()=>{ $(barId).style.width=pct+'%'; },50);
+  $(pctId).textContent=pct+'%';
+}
+function rankColor(r){return r>=2400?'#f87171':r>=2100?'#f472b6':r>=1900?'#fbbf24':r>=1600?'#a78bfa':r>=1400?'#22d3ee':r>=1200?'#34d399':'#8b98ad';}
+function acColor(r){return r>=2800?'#FF0000':r>=2400?'#FF8000':r>=2000?'#C0C000':r>=1600?'#0000FF':r>=1200?'#00C0C0':r>=800?'#008000':r>=400?'#804000':'#808080';}
+function acName(r){return r>=2800?'Red':r>=2400?'Orange':r>=2000?'Yellow-Orange':r>=1600?'Blue':r>=1200?'Cyan':r>=800?'Green':r>=400?'Brown':'Gray';}
+
+function renderCards(){
+  const cur=phaseNow();
+  /* CF */
+  if(ACT.cf){ $('cfHandle').textContent=CFG.cf;
+    const el=$('cfRating'); el.textContent=ACT.cf.rating||'unrated'; el.style.color=rankColor(ACT.cf.rating);
+    $('cfRank').textContent=(ACT.cf.rank||'unrated')+(ACT.cf.maxRating?` · max ${ACT.cf.maxRating}`:'');
+    setBar('cfBar','cfPct',ACT.cf.rating||CFG.cfb,CFG.cfb,cur.cf);
+    $('cfProgTxt').textContent=`${CFG.cfb} → ${cur.cf} this phase`; $('cfErr').style.display='none';
+  } else if(CFG.cfm){ $('cfHandle').textContent=CFG.cf+' (manual)'; $('cfRating').textContent=CFG.cfm;
+    $('cfRating').style.color=rankColor(+CFG.cfm); $('cfRank').textContent='manual';
+    setBar('cfBar','cfPct',+CFG.cfm,CFG.cfb,cur.cf); $('cfProgTxt').textContent=`${CFG.cfb} → ${cur.cf}`; $('cfErr').style.display='none';
+  } else if(CFG.cf){ $('cfErr').style.display='block'; $('cfErr').textContent='CF sync failed — add a manual fallback in ⚙.'; }
+  /* LC — mirrors the LC dashboard: solved / total */
+  if(ACT.lc){ $('lcHandle').textContent=CFG.lc;
+    $('lcRating').innerHTML=`${ACT.lc.solved} <span class="frac">/ ${ACT.lc.total||'—'}</span>`;
+    if(ACT.lc.rating){
+      $('lcSolved').textContent=`Contest rating ${ACT.lc.rating} · ${ACT.lc.acc}% acceptance`;
+      setBar('lcBar','lcPct',ACT.lc.rating,CFG.lcb,cur.lc);
+      $('lcProgTxt').textContent=`${CFG.lcb} → ${cur.lc} this phase`;
+    } else {
+      $('lcSolved').textContent=`${ACT.lc.acc}% acceptance · 0 contests yet`;
+      setBar('lcBar','lcPct',ACT.lc.solved,0,250);
+      $('lcProgTxt').textContent='0 → 250 solved · first LC weekly unlocks the rating line';
+    }
+    $('lcE').textContent=ACT.lc.e; $('lcM').textContent=ACT.lc.m; $('lcH').textContent=ACT.lc.h;
+    $('lcErr').style.display='none';
+  } else if(CFG.lcm){ $('lcHandle').textContent=CFG.lc+' (manual)';
+    $('lcRating').innerHTML=`${CFG.lcs||'—'} <span class="frac">solved</span>`;
+    $('lcSolved').textContent='manual · rating '+(CFG.lcm||'—');
+    setBar('lcBar','lcPct',+CFG.lcm||0,CFG.lcb,cur.lc); $('lcProgTxt').textContent=`${CFG.lcb} → ${cur.lc}`; $('lcErr').style.display='none';
+  } else if(CFG.lc){ $('lcErr').style.display='block'; $('lcErr').textContent='LC sync failed — add a manual fallback in ⚙.'; }
+  /* AtCoder — rating is the headline now */
+  if(ACT.ac){ $('acHandle').textContent=CFG.ac;
+    const el=$('acAC'); const r=ACT.ac.rating||+CFG.acm||0;
+    if(r){ el.textContent=r; el.style.color=acColor(r);
+      $('acPoints').textContent=`${acName(r)} · ${ACT.ac.ac} AC · ${ACT.ac.points.toLocaleString()} pts`;
+      setBar('acBar','acPct',r,CFG.acrb,cur.acR);
+      $('acProgTxt').textContent=`${CFG.acrb} → ${cur.acR} this phase`;
+    } else {
+      el.textContent=ACT.ac.ac; el.style.color='';
+      $('acPoints').textContent=`AC · rating sync blocked — add manual in ⚙`;
+      setBar('acBar','acPct',ACT.ac.ac,0,300);
+      $('acProgTxt').textContent='0 → 300 AC fallback';
+    }
+    $('acErr').style.display='none';
+  } else if(CFG.acm){ $('acHandle').textContent=CFG.ac+' (manual)'; $('acAC').textContent=CFG.acm;
+    $('acAC').style.color=acColor(+CFG.acm); $('acPoints').textContent='manual rating';
+    setBar('acBar','acPct',+CFG.acm,CFG.acrb,cur.acR); $('acProgTxt').textContent=`${CFG.acrb} → ${cur.acR}`; $('acErr').style.display='none';
+  } else if(CFG.ac){ $('acErr').style.display='block'; $('acErr').textContent='AtCoder sync failed — add a manual fallback in ⚙.'; }
+}
+function animateNum(el,target){ const t0=performance.now(),dur=1100;
+  (function step(t){ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+    el.textContent=Math.round(target*e).toLocaleString(); if(k<1) requestAnimationFrame(step); })(t0);
+}
+
+/* ---------- heatmap ---------- */
+function heatColor(n){ if(n<=0)return 'rgba(255,255,255,.05)'; if(n<=2)return '#86efac'; if(n<=4)return '#4ade80'; if(n<=7)return '#22c55e'; return '#16a34a'; }
+function fmtDate(k){ return new Date(k).toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); }
+function renderHeatmap(){
+  const days=ACT.days, today=new Date(); today.setHours(0,0,0,0);
+  const start=new Date(today); start.setDate(start.getDate()-363);
+  while(start.getDay()!==0) start.setDate(start.getDate()-1);
+  const totalDays=Math.floor((today-start)/864e5)+1, weeks=Math.ceil(totalDays/7);
+  let lastM=-1; const mlabels={};
+  for(let w=0;w<weeks;w++){ const d=new Date(start); d.setDate(d.getDate()+w*7);
+    if(d.getMonth()!==lastM && d.getDate()<=14){ mlabels[w]=d.toLocaleString('en',{month:'short'}); lastM=d.getMonth(); } }
+  const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let html=`<div class="hmrow"><div class="hmspace"></div>`;
+  for(let w=0;w<weeks;w++) html+=`<div class="hmmonth">${mlabels[w]||''}</div>`;
+  html+=`</div>`;
+  for(let r=0;r<7;r++){
+    html+=`<div class="hmrow"><div class="hmday">${(r===1||r===3||r===5)?dn[r]:''}</div>`;
+    for(let w=0;w<weeks;w++){
+      const d=new Date(start); d.setDate(d.getDate()+w*7+r);
+      const k=dkey(d.getTime()), fut=d>today, day=days[k]||{};
+      const tot=(day.cf||0)+(day.lc||0)+(day.ac||0);
+      html+=`<div class="hmcell ${fut?'fut':''}" style="background:${fut?'':heatColor(tot)}" data-k="${k}"></div>`;
+    }
+    html+=`</div>`;
+  }
+  $('heatGrid').innerHTML=html;
+  if(ACT.loaded){
+    let total365=0, active=0;
+    const cutoff=Date.now()-365*864e5;
+    for(const k in days){ if(new Date(k)>=cutoff){ const x=days[k]; const t=(x.cf||0)+(x.lc||0)+(x.ac||0);
+      total365+=t; if(t>0) active++; } }
+    $('heatStats').innerHTML=`Last 365 days: <b style="color:var(--green)">${total365} problems</b> · ${active} active days · longest streak <b style="color:var(--amber)">${ACT.longest}d</b> · current <b style="color:var(--cyan)">${ACT.streak}d</b>`;
+  }
+}
+function bindHeatTip(){
+  const grid=$('heatGrid'), tip=$('heatTip');
+  grid.addEventListener('mousemove',e=>{
+    const c=e.target.closest('.hmcell');
+    if(!c||c.classList.contains('fut')){ tip.style.display='none'; return; }
+    const day=ACT.days[c.dataset.k]||{}; const cf=day.cf||0,lc=day.lc||0,ac=day.ac||0,tot=cf+lc+ac;
+    tip.innerHTML=`<div style="color:var(--dim)">${fmtDate(c.dataset.k)}</div>
+      <div class="ttot">${tot} problem${tot!==1?'s':''}</div>`+
+      (tot?`<div class="tbrk"><span style="color:#22d3ee">CF ${cf}</span><span style="color:#fbbf24">LC ${lc}</span><span style="color:#34d399">AC ${ac}</span></div>`
+          :`<div style="color:var(--dim)">rest day</div>`);
+    tip.style.display='block';
+    tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-10)+'px';
+    tip.style.top=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-10)+'px';
+  });
+  grid.addEventListener('mouseleave',()=>tip.style.display='none');
+}
+
+/* ---------- today / streak / xp / badges ---------- */
+function renderToday(){
+  const goal=CFG.goal||3, n=ACT.todayCount||0;
+  $('ringTxt').textContent=n; $('ringGoal').textContent='/ '+goal+' today';
+  const pct=Math.min(1,n/goal);
+  setTimeout(()=>{ $('ringFg').style.strokeDashoffset=326.7*(1-pct); },150);
+  $('ringWrap').classList.toggle('done',pct>=1);
+  const msg=$('ringMsg');
+  if(!ACT.loaded){ msg.textContent='Syncing…'; msg.className='ringmsg togo'; }
+  else if(n>=goal){ msg.textContent='MISSION COMPLETE ✓'; msg.className='ringmsg hit'; }
+  else { msg.textContent=`${goal-n} to go — one problem at a time`; msg.className='ringmsg togo'; }
+  $('ringBrk').textContent=ACT.loaded?`${ACT.today.cf||0} CF · ${ACT.today.lc||0} LC · ${ACT.today.ac||0} AtCoder`:'';
+  $('heroStreak').textContent='🔥 '+(ACT.loaded?ACT.streak:'—');
+  $('streakNum').textContent=ACT.loaded?ACT.streak:'—';
+  $('streakSub').textContent='day streak';
+  const w=$('streakWarn');
+  if(!ACT.loaded){ w.textContent=''; }
+  else if(!ACT.todayHas){ w.textContent='⚠ Streak at risk — 1 problem saves it!'; w.className='streakwarn'; }
+  else { w.textContent=ACT.streak>0?'✓ Locked in today':'Start today'; w.className='streakok'; }
+}
+function renderLevel(){
+  if(!ACT.loaded){ return; }
+  let total365=0; const cutoff=Date.now()-365*864e5;
+  for(const k in ACT.days){ if(new Date(k)>=cutoff){ const x=ACT.days[k]; total365+=(x.cf||0)+(x.lc||0)+(x.ac||0); } }
+  const xp=total365*3+ACT.streak*10;
+  let lvl=LEVELS[0], next=LEVELS[1];
+  for(let i=0;i<LEVELS.length;i++){ if(xp>=LEVELS[i].xp){ lvl=LEVELS[i]; next=LEVELS[i+1]||null; } }
+  $('lvlName').textContent=lvl.n;
+  const base=lvl.xp, span=next?next.xp-base:1;
+  const pct=next?Math.min(100,Math.round((xp-base)/span*100)):100;
+  setTimeout(()=>{ $('lvlBar').style.width=pct+'%'; },150);
+  $('lvlTxt').textContent=next?`${xp} XP · ${next.xp-xp} XP to ${next.n}`:`${xp} XP · MAX LEVEL`;
+}
+function renderBadges(){
+  const longest=ACT.longest||0;
+  const nextB=BADGES.find(b=>b.d>longest);
+  $('badgeRow').innerHTML=BADGES.map(b=>{
+    const earned=longest>=b.d, isNext=nextB&&nextB.d===b.d;
+    return `<div class="bdg ${earned?'earned':''} ${isNext?'next':''}"><div class="be">${b.e}</div><div class="bn">${b.n}</div><div class="bd">${b.desc}</div></div>`;
+  }).join('');
+  $('badgeGoalName').textContent=nextB?`${nextB.e} ${nextB.n} — ${nextB.d}-day streak`:'🏆 All badges earned!';
+  const prevD=[...BADGES].reverse().find(b=>b.d<=longest)?.d||0;
+  const pct=nextB?Math.min(100,Math.round((longest-prevD)/(nextB.d-prevD)*100)):100;
+  setTimeout(()=>{ $('badgeBar').style.width=pct+'%'; },150);
+  $('badgeTxt').textContent=ACT.loaded?`longest: ${longest}d`:'syncing…';
+  $('badgePct').textContent=pct+'%';
+}
+
+/* ---------- rating chart: CF · LC · AtCoder, all ratings ---------- */
+function renderChart(){
+  const cfH=(ACT.cf&&ACT.cf.hist)||[], lcH=(ACT.lc&&ACT.lc.hist)||[], acH=(ACT.ac&&ACT.ac.hist)||[];
+  const box=$('chartBox');
+  if(!cfH.length&&!lcH.length&&!acH.length){
+    box.innerHTML='<div class="chartEmpty">No contest history yet — lines appear after your first rated contest. 🔥</div>';
+    $('chartLegend').innerHTML=''; return;
+  }
+  const all=[...cfH,...lcH,...acH];
+  let t0=Math.min(...all.map(p=>p.t)), t1=Math.max(...all.map(p=>p.t));
+  if(t1-t0<30*864e5){ t0-=25*864e5; t1+=5*864e5; }
+  const rs=all.map(p=>p.r);
+  let rmin=rs.length?Math.min(...rs):1200, rmax=rs.length?Math.max(...rs):1700;
+  rmin=Math.max(100,Math.floor((rmin-80)/100)*100); rmax=Math.ceil((rmax+80)/100)*100;
+  if(rmax-rmin<300) rmax=rmin+300;
+  const W=900,H=330,L=52,R=58,T=18,B=34;
+  const X=t=>L+(t-t0)/(t1-t0)*(W-L-R);
+  const Y=r=>T+(rmax-r)/(rmax-rmin)*(H-T-B);
+  const cur=phaseNow();
+  let g=''; const step=(rmax-rmin)>600?200:100;
+  for(let r=Math.ceil(rmin/step)*step;r<=rmax;r+=step)
+    g+=`<line x1="${L}" x2="${W-R}" y1="${Y(r)}" y2="${Y(r)}" stroke="rgba(255,255,255,.06)"/><text class="ax" x="${L-8}" y="${Y(r)+4}" text-anchor="end">${r}</text>`;
+  for(let i=0;i<5;i++){ const t=t0+(t1-t0)*i/4;
+    g+=`<text class="ax" x="${X(t)}" y="${H-10}" text-anchor="middle">${new Date(t).toLocaleDateString('en',{month:'short',year:'2-digit'})}</text>`; }
+  let tg='';
+  if(cfH.length) tg+=`<line x1="${L}" x2="${W-R}" y1="${Y(cur.cf)}" y2="${Y(cur.cf)}" stroke="#22d3ee" stroke-dasharray="5 5" opacity=".4"/><text class="ax" x="${W-R-4}" y="${Y(cur.cf)-5}" text-anchor="end" fill="#22d3ee">CF target ${cur.cf}</text>`;
+  if(lcH.length) tg+=`<line x1="${L}" x2="${W-R}" y1="${Y(cur.lc)}" y2="${Y(cur.lc)}" stroke="#fbbf24" stroke-dasharray="5 5" opacity=".4"/><text class="ax" x="${L+4}" y="${Y(cur.lc)-5}" fill="#fbbf24">LC target ${cur.lc}</text>`;
+  if(acH.length) tg+=`<line x1="${L}" x2="${W-R}" y1="${Y(cur.acR)}" y2="${Y(cur.acR)}" stroke="#34d399" stroke-dasharray="5 5" opacity=".4"/><text class="ax" x="${L+4}" y="${Y(cur.acR)+14}" fill="#34d399">AC target ${cur.acR}</text>`;
+  const path=pts=>pts.map((p,i)=>(i?'L':'M')+X(p.t).toFixed(1)+','+Y(p.r).toFixed(1)).join(' ');
+  let lines='';
+  if(cfH.length){ const lp=cfH[cfH.length-1];
+    lines+=`<path d="${path(cfH)}" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${X(lp.t)}" cy="${Y(lp.r)}" r="4" fill="#22d3ee"/>`; }
+  if(lcH.length){ const lp=lcH[lcH.length-1];
+    lines+=`<path d="${path(lcH)}" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${X(lp.t)}" cy="${Y(lp.r)}" r="4" fill="#fbbf24"/>`; }
+  if(acH.length){ const lp=acH[acH.length-1];
+    lines+=`<path d="${path(acH)}" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linejoin="round" opacity=".9"/><circle cx="${X(lp.t)}" cy="${Y(lp.r)}" r="4" fill="#34d399"/>`; }
+  box.innerHTML=`<svg class="chartSvg" id="chartSvg" viewBox="0 0 ${W} ${H}">${g}${tg}${lines}
+    <line id="cross" y1="${T}" y2="${H-B}" stroke="rgba(255,255,255,.25)" style="display:none"/>
+    <rect id="chartHit" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/></svg>`;
+  $('chartLegend').innerHTML=
+   `<span class="lg"><i style="background:#22d3ee"></i><b>Codeforces</b> <small>${ACT.cf?ACT.cf.rating:'—'}</small></span>
+    <span class="lg"><i style="background:#fbbf24"></i><b>LeetCode</b> <small>${ACT.lc&&ACT.lc.rating?ACT.lc.rating:'no contest yet'}</small></span>
+    <span class="lg"><i style="background:#34d399"></i><b>AtCoder</b> <small>${ACT.ac&&ACT.ac.rating?ACT.ac.rating:'—'}</small></span>`;
+  const svg=$('chartSvg'), cross=$('cross'), tip=$('chartTip');
+  svg.addEventListener('mousemove',e=>{
+    const rect=svg.getBoundingClientRect();
+    const px=(e.clientX-rect.left)*(W/rect.width);
+    if(px<L||px>W-R){ tip.style.display='none'; cross.style.display='none'; return; }
+    const t=t0+(px-L)/(W-L-R)*(t1-t0);
+    const near=arr=>arr.reduce((b,p)=>Math.abs(p.t-t)<Math.abs(b.t-t)?p:b,arr[0]);
+    let html=`<b>${new Date(t).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'})}</b>`;
+    if(cfH.length){ html+=`<div><i style="background:#22d3ee"></i>CF ${near(cfH).r}</div>`; }
+    if(lcH.length){ html+=`<div><i style="background:#fbbf24"></i>LC ${near(lcH).r}</div>`; }
+    if(acH.length){ html+=`<div><i style="background:#34d399"></i>AC ${near(acH).r}</div>`; }
+    tip.innerHTML=html; tip.style.display='block';
+    const wr=$('chartWrap').getBoundingClientRect();
+    tip.style.left=Math.min(e.clientX-wr.left+14, wr.width-170)+'px';
+    tip.style.top=(e.clientY-wr.top+14)+'px';
+    cross.setAttribute('x1',px); cross.setAttribute('x2',px); cross.style.display='block';
+  });
+  svg.addEventListener('mouseleave',()=>{ tip.style.display='none'; cross.style.display='none'; });
+}
+
+/* ---------- quotes ---------- */
+let qi=Math.floor(Date.now()/864e5)%QUOTES.length;
+function renderQuote(){
+  $('quoteTxt').textContent='"'+QUOTES[qi][0]+'"';
+  $('quoteBy').textContent='— '+QUOTES[qi][1];
+  $('mottoTxt').textContent=(CFG.motto||'YOUR WHY').toUpperCase();
+}
+function nextQuote(){ qi=(qi+1)%QUOTES.length; renderQuote(); }
+
+/* ---------- static renders ---------- */
+function renderTimeline(){
+  const cur=phaseNow();
+  $('timeline').innerHTML=ROADMAP.map(r=>{
+    const active=r.ph===cur.id.toUpperCase()||(cur.id==='pre'&&r.ph==='PRE');
+    return `<div class="tlitem reveal ${active?'active':''}"><div class="node">${r.ph}</div>
+      <div class="tlcard"><div class="tlhead"><span class="tltitle">${r.title}</span><span class="tldate">${r.date}</span></div>
+      <span class="tltag">${r.tag}</span><ul>${r.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`;
+  }).join('');
+}
+function renderChips(){
+  const today=new Date().setHours(0,0,0,0);
+  $('chipRow').innerHTML=[...DEADLINES].sort((a,b)=>new Date(a.d)-new Date(b.d)).map(dl=>{
+    const dd=Math.ceil((new Date(dl.d)-today)/864e5);
+    const past=dd<0, soon=dd>=0&&dd<=7, near=dd>7&&dd<=30;
+    const cls=dl.t==='watch'?'watch':(past?'past':(soon?'soon':(near?'near':'far')));
+    return `<div class="chip ${cls} reveal"><div class="nm">${dl.n}</div>
+      <div class="dt">${dl.d} · ${dl.t==='watch'?'watch':'hard'}</div>
+      <div class="dd ${cls}">${past?'done ✓':(dd===0?'TODAY':dd+' days')}</div></div>`;
+  }).join('');
+}
+function renderKPI(){
+  $('kpiTable').innerHTML='<tr><th>KPI</th><th>Sem 4</th><th>Sem 5</th><th>Sem 6</th><th>Sem 7</th></tr>'+
+    KPI.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+}
+function renderRisks(){
+  $('riskGrid').innerHTML=RISKS.map(r=>`<div class="risk reveal"><b>⚠ ${r[0]}</b><span>${r[1]}</span></div>`).join('');
+}
+function renderRadar(){
+  const cur=phaseNow(), today=new Date().setHours(0,0,0,0);
+  const next=DEADLINES.map(d=>({...d,dd:Math.ceil((new Date(d.d)-today)/864e5)})).filter(d=>d.dd>=0).sort((a,b)=>a.dd-b.dd).slice(0,4);
+  $('radarList').innerHTML=
+    `<li><span><b>Current phase:</b> ${cur.name}</span><span class="when">${cur.start} → ${cur.end}</span></li>
+     <li><span><b>Phase mission:</b> ${cur.note}</span></li>`+
+    next.map(d=>`<li><span>${d.n}</span><span class="when">${d.dd===0?'TODAY':d.dd+' days'}</span></li>`).join('');
+}
+
+/* ---------- hero ---------- */
+function heroCountdowns(){
+  const days=t=>Math.max(0,Math.ceil((t-new Date().setHours(0,0,0,0))/864e5));
+  $('cdGrad').textContent=days(GRAD);
+  const today=new Date().setHours(0,0,0,0);
+  const nd=DEADLINES.map(d=>({...d,dd:Math.ceil((new Date(d.d)-today)/864e5)})).filter(d=>d.dd>=0).sort((a,b)=>a.dd-b.dd)[0];
+  if(nd){ $('cdNext').textContent=nd.dd+'d'; $('cdNextL').textContent='→ '+nd.n; }
+  const cur=phaseNow();
+  $('cdSem').textContent=days(new Date(cur.end))+'d';
+  $('cdSemL').textContent='Left in: '+cur.name.split('—')[0].trim();
+  $('todayDate').textContent=new Date().toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' — minimum viable day: 1 problem.';
+}
+const LINES=['Win today first. The semester takes care of itself.','One problem a day keeps the plateau away.','Specialist by Dec 2027. Top decile by 2029.','Streaks compound. Ratings follow.','Discipline > motivation. Show up anyway.'];
+let li=0,ci=0,del=false;
+function typeLoop(){
+  const el=$('typeTxt'), line=LINES[li];
+  el.textContent=line.slice(0,ci);
+  if(!del&&ci<line.length){ci++; setTimeout(typeLoop,42);}
+  else if(!del&&ci===line.length){del=true; setTimeout(typeLoop,2100);}
+  else if(del&&ci>0){ci--; setTimeout(typeLoop,18);}
+  else {del=false; li=(li+1)%LINES.length; setTimeout(typeLoop,350);}
+}
+
+/* ---------- sync pipeline ---------- */
+async function loadActivity(force){
+  $('lastupd').textContent='Syncing…';
+  let cf=force?null:getCache('cf'), lc=force?null:getCache('lc'), ac=force?null:getCache('ac');
+  const jobs=[];
+  if(CFG.cf&&!cf) jobs.push(pullCF().then(d=>{cf=d;setCache('cf',d);}).catch(()=>{}));
+  if(CFG.lc&&!lc) jobs.push(pullLC().then(d=>{lc=d;setCache('lc',d);}).catch(()=>{}));
+  await Promise.all(jobs);
+  if(CFG.ac&&!ac){ try{ ac=await pullAC(); setCache('ac',ac); }catch(e){} }
+  ACT.cf=cf||getCacheAny('cf'); ACT.lc=lc||getCacheAny('lc'); ACT.ac=ac||getCacheAny('ac');
+  ACT.loaded=!!(ACT.cf||ACT.lc||ACT.ac);
+  if(ACT.loaded){ buildDays(); computeStreaks(); }
+  renderCards(); renderHeatmap(); renderToday(); renderBadges(); renderLevel(); renderChart();
+  $('lastupd').textContent=ACT.loaded?'Last sync '+new Date().toLocaleTimeString()+' · cached 15 min':'Sync failed — check connection, retry in 15 min';
+}
+
+/* ---------- settings ---------- */
+function openSettings(){
+  $('inCF').value=CFG.cf; $('inLC').value=CFG.lc; $('inAC').value=CFG.ac;
+  $('inGoal').value=CFG.goal; $('inMotto').value=CFG.motto;
+  $('inCFb').value=CFG.cfb; $('inLCb').value=CFG.lcb; $('inACb').value=CFG.acrb;
+  $('inCFm').value=CFG.cfm; $('inLCm').value=CFG.lcm; $('inLCs').value=CFG.lcs; $('inACm').value=CFG.acm;
+  $('modalBg').classList.add('open');
+}
+function closeSettings(){ $('modalBg').classList.remove('open'); }
+function saveSettings(){
+  CFG={cf:$('inCF').value.trim()||DEF.cf, lc:$('inLC').value.trim()||DEF.lc, ac:$('inAC').value.trim()||DEF.ac,
+    goal:+$('inGoal').value||3, motto:$('inMotto').value.trim(),
+    cfb:+$('inCFb').value||1254, lcb:+$('inLCb').value||1530, acrb:+$('inACb').value||739,
+    cfm:$('inCFm').value, lcm:$('inLCm').value, lcs:$('inLCs').value, acm:$('inACm').value};
+  localStorage.setItem('otd_cfg',JSON.stringify(CFG));
+  closeSettings(); renderQuote(); loadActivity(true);
+}
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.12});
+
+/* ---------- boot ---------- */
+renderTimeline(); renderChips(); renderKPI(); renderRisks(); renderRadar();
+heroCountdowns(); renderQuote(); renderToday(); renderHeatmap(); renderBadges(); renderLevel();
+bindHeatTip();
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+typeLoop();
+loadActivity();
+setInterval(()=>loadActivity(), 15*60*1000);
+setInterval(heroCountdowns, 3600000);
+</script>
+</body>
+</html>
