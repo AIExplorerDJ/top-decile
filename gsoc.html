@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSoC & Open Source Hub — Top Decile</title>
+<style>
+:root{--bg:#0b0e14;--card:#121826;--card2:#182032;--border:#243048;--text:#e8edf7;--muted:#93a0ba;--accent:#7c5cff;--accent2:#2dd4bf;--green:#34d399;--amber:#fbbf24;--red:#f87171;--pink:#f472b6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:system-ui,'Segoe UI',Roboto,sans-serif;line-height:1.55;padding:20px 16px 60px}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+h1{font-size:1.6rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.back{font-size:.9rem;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:22px}
+.tab{padding:10px 18px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-weight:600;font-size:.95rem}
+.tab.active{background:linear-gradient(90deg,rgba(124,92,255,.25),rgba(45,212,191,.2));color:var(--text);border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+h2{font-size:1.12rem;margin-bottom:12px}
+h3{font-size:1rem;margin-bottom:6px}
+p{color:var(--muted);font-size:.92rem}
+.note{font-size:.8rem;color:var(--muted);margin-top:8px}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:24px}
+.date-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+.date-card .lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.date-card .cd{font-size:1.15rem;font-weight:700;color:var(--accent2);margin-top:4px}
+.date-card .sub{font-size:.72rem;color:var(--muted)}
+.date-card.past{opacity:.45}.date-card.past .cd{color:var(--green)}
+.orgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.org{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px}
+.role{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;display:inline-block;margin-bottom:8px}
+.org .links{margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem}
+.prog-wrap{background:var(--card2);border-radius:8px;height:10px;overflow:hidden;margin:6px 0 14px}
+.prog{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width .4s}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--border)}
+.task:last-child{border-bottom:none}
+.task input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;cursor:pointer;flex-shrink:0}
+.task.done .txt{text-decoration:line-through;color:var(--muted)}
+.task .txt{font-size:.92rem}
+.task .due{font-size:.72rem;color:var(--amber);white-space:nowrap;margin-left:auto;padding-left:10px}
+ul.rules{list-style:none}
+ul.rules li{padding:7px 0;border-bottom:1px dashed var(--border);font-size:.9rem}
+ul.rules li:last-child{border:none}
+ul.rules b{color:var(--accent2)}
+.cat{margin-bottom:26px}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.res{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;position:relative}
+.res .name{font-weight:700;font-size:.98rem}
+.res .name a{color:var(--text)}
+.res .name a:hover{color:var(--accent2)}
+.res .desc{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.badge{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.04em}
+.badge.free{background:rgba(52,211,153,.15);color:var(--green)}
+.badge.paid{background:rgba(251,191,36,.15);color:var(--amber)}
+.badge.type{background:rgba(124,92,255,.15);color:#b3a1ff}
+.del{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--red);cursor:pointer;font-size:.95rem;display:none}
+.res.custom .del{display:block}
+.add-form{display:grid;grid-template-columns:2fr 2fr 1.2fr .8fr auto;gap:8px}
+.add-form input,.add-form select{background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:9px 10px;font-size:.88rem}
+.add-form button{background:linear-gradient(90deg,var(--accent),#5b3ff0);border:none;color:#fff;font-weight:700;border-radius:8px;padding:9px 16px;cursor:pointer}
+@media(max-width:760px){.add-form{grid-template-columns:1fr 1fr}.add-form button{grid-column:span 2}}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:24px}
+footer{margin-top:44px;text-align:center;font-size:.8rem;color:var(--muted)}
+</style>
+</head>
+<body>
+  <a href="gsoc.html" style="display:inline-block;margin:8px 0;padding:8px 14px;background:rgba(124,92,255,.15);color:#a78bfa;border:1px solid #7c5cff;border-radius:10px;text-decoration:none;font-weight:600">🚀 GSoC & Resources Hub</a>
+<div class="wrap">
+  <div class="top">
+    <h1>🚀 GSoC 2027 & Open Source Hub</h1>
+    <a class="back" href="index.html">← Back to Dashboard</a>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" id="tab-playbook" onclick="showTab('playbook')">📋 GSoC Playbook</button>
+    <button class="tab" id="tab-resources" onclick="showTab('resources')">📚 Resources Hub</button>
+  </div>
+
+  <!-- ============ TAB 1: PLAYBOOK ============ -->
+  <div id="view-playbook">
+    <div class="dates" id="dates"></div>
+
+    <div class="card" style="margin-bottom:24px">
+      <h2>🎯 Your 3-Org Portfolio</h2>
+      <div class="orgs" id="orgs"></div>
+      <p class="note">Strategy: one primary + two friendly-odds backups, all Python so skills compound. Depth beats breadth — 3 merged PRs in one repo beat sprinkles across five.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+      <h2>✅ The Plan — <span id="taskCount" style="color:var(--accent2)"></span></h2>
+      <div class="prog-wrap"><div class="prog" id="prog"></div></div>
+      <div id="tasks"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h2>⚖️ Etiquette Rules</h2>
+        <ul class="rules">
+          <li><b>One PR = one fix.</b> Small diffs merge; big diffs rot in review.</li>
+          <li><b>Never PR a claimed issue.</b> Comment first, get the nod.</li>
+          <li><b>Respond to every review comment</b>, even just "done, thanks."</li>
+          <li><b>"Request changes" is normal</b>, not rejection. Push fixes as new commits.</li>
+          <li><b>Stuck &gt;2 hours? Ask publicly</b> with what you tried. Asking well is a positive signal.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>🏆 What Mentors Select On</h2>
+        <ul class="rules">
+          <li><b>Merged PRs before proposals open</b> — the single biggest factor.</li>
+          <li><b>A known name</b> in their chat and review threads.</li>
+          <li><b>Concrete proposals:</b> deliverables, weekly milestones, real file/issue references.</li>
+          <li><b>Scope fits hours:</b> 90 (small) / 175 (medium) / 350 (large).</li>
+          <li><b>Responsiveness</b> — mentors bet on people who reply fast.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>🚫 Never Do</h2>
+        <ul class="rules">
+          <li>Mass-apply to 10 orgs — focus beats breadth.</li>
+          <li>Copy-paste or AI-generate proposals — mentors smell it; orgs can auto-reject.</li>
+          <li>Spam PRs — 30 unmerged lose to 3 merged.</li>
+          <li>DM mentors — ask in public channels instead.</li>
+          <li>Submit on deadline day — Google itself says 3 days early.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>🛡️ Backup Plan</h2>
+        <p>If Apr 29 goes the wrong way: <b style="color:var(--text)">LFX Mentorship Term 2</b> (Jun–Aug) opens applications ~April–May. Same merged PRs, different application — two shots, one effort.</p>
+        <p class="note">Stipends (India): GSoC $750 / $1,500 / $3,000 by project size · LFX up to ~$6,000 PPP-adjusted.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TAB 2: RESOURCES ============ -->
+  <div id="view-resources" style="display:none">
+    <div class="card" style="margin-bottom:22px">
+      <h2>➕ Add Your Own Resource</h2>
+      <form class="add-form" id="addForm" onsubmit="return addRes(event)">
+        <input id="rName" placeholder="Name (e.g. DDIA book)" required>
+        <input id="rUrl" placeholder="https://link-or-pdf-url" required>
+        <select id="rCat"></select>
+        <select id="rCost"><option>Free</option><option>Paid</option></select>
+        <button type="submit">Add</button>
+        <input id="rDesc" style="grid-column:1/-1" placeholder="Optional note — why this resource matters to you">
+      </form>
+      <p class="note">Saved in this browser via localStorage — same place your dashboard data lives. Custom items get a ✕ to remove.</p>
+    </div>
+    <div id="resContainer"></div>
+  </div>
+
+  <footer>Part of your Top Decile system · You never have to remember anything — just open this page and act.</footer>
+</div>
+
+<script>
+function showTab(t){
+  document.getElementById('view-playbook').style.display=t==='playbook'?'block':'none';
+  document.getElementById('view-resources').style.display=t==='resources'?'block':'none';
+  document.getElementById('tab-playbook').classList.toggle('active',t==='playbook');
+  document.getElementById('tab-resources').classList.toggle('active',t==='resources');
+}
+
+/* ---------- Live countdowns ---------- */
+const DATES=[
+  {lbl:"Org list published",sub:"Feb 18, 2027",d:new Date('2027-02-18T18:00:00Z')},
+  {lbl:"Proposals open",sub:"Mar 15, 2027",d:new Date('2027-03-15T18:00:00Z')},
+  {lbl:"Proposals CLOSE",sub:"Mar 30 · 11:30 PM IST",d:new Date('2027-03-30T18:00:00Z')},
+  {lbl:"Results announced",sub:"Apr 29, 2027",d:new Date('2027-04-29T18:00:00Z')},
+  {lbl:"Coding begins",sub:"May 24, 2027",d:new Date('2027-05-24T00:00:00Z')}
+];
+function tickDates(){
+  const now=new Date();
+  document.getElementById('dates').innerHTML=DATES.map(x=>{
+    const diff=x.d-now;
+    if(diff<=0)return `<div class="date-card past"><div class="lbl">${x.lbl}</div><div class="cd">✓ Done</div><div class="sub">${x.sub}</div></div>`;
+    const dd=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60,ss=Math.floor(diff/1e3)%60;
+    return `<div class="date-card"><div class="lbl">${x.lbl}</div><div class="cd">${dd}d ${hh}h ${mm}m</div><div class="sub">${x.sub} · ${ss}s</div></div>`;
+  }).join('');
+}
+setInterval(tickDates,1000);
+
+/* ---------- Org portfolio ---------- */
+const ORGS=[
+  {role:"Primary",color:"#7c5cff",name:"Zulip",stack:"Django · Python",slots:"11 slots in 2026",
+   why:"Your exact backend stack and the best onboarding in OSS. The crowd thins by January — 3 merged PRs puts you in the top decile of their applicant pool.",
+   links:[["Repo","https://github.com/zulip/zulip"],["Community Chat","https://chat.zulip.org"],["GSoC Wiki","https://github.com/zulip/zulip/wiki/Google-Summer-of-Code"]]},
+  {role:"Secondary",color:"#2dd4bf",name:"OpenWISP",stack:"Django · Python · Networking",slots:"5 slots in 2026",
+   why:"The hidden gem — same Django skills as Zulip with a fraction of the applicants. A merged Zulip PR makes you instantly credible here.",
+   links:[["Website","https://openwisp.io"],["Repo","https://github.com/openwisp"]]},
+  {role:"Tertiary",color:"#f472b6",name:"SymPy",stack:"Pure Python · Math",slots:"5 slots in 2026",
+   why:"Symbolic math library — issues are algorithms, not web plumbing. Your CP brain is an unfair advantage. Hunt the 'Easy to Fix' labels.",
+   links:[["Website","https://www.sympy.org"],["Repo","https://github.com/sympy/sympy"]]}
+];
+document.getElementById('orgs').innerHTML=ORGS.map(o=>`
+  <div class="org">
+    <span class="role" style="background:${o.color}22;color:${o.color}">${o.role}</span>
+    <h3>${o.name} <span style="color:var(--muted);font-weight:400;font-size:.8rem">· ${o.stack}</span></h3>
+    <p style="font-size:.78rem;color:var(--accent2);margin:2px 0 6px">${o.slots}</p>
+    <p>${o.why}</p>
+    <div class="links">${o.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div>
+  </div>`).join('');
+
+/* ---------- Interactive plan ---------- */
+const TASKS=[
+  {t:"Git basics: finish Learn Git Branching 'Main' levels",due:"Dec 19–20"},
+  {t:"GitHub Skills: Intro to GitHub + Markdown courses",due:"Dec 19–20"},
+  {t:"Practice PR on firstcontributions.github.io",due:"Dec 19–20"},
+  {t:"Clean GitHub profile: bio, pin Kilometre + best repo",due:"Dec 20"},
+  {t:"Read Zulip README-dev.md + CONTRIBUTING.md",due:"Dec 21–27"},
+  {t:"Set up Zulip dev environment (Vagrant)",due:"Dec 21–27"},
+  {t:"Join chat.zulip.org — introduce yourself in new-members",due:"Dec 21–27"},
+  {t:"First real Zulip PR merged (docs/typo/link fix)",due:"by Jan 10 ⭐"},
+  {t:"Set up OpenWISP dev environment (Docker)",due:"January"},
+  {t:"2 Zulip PRs + 1 OpenWISP PR merged (docs → small code)",due:"by Jan 31"},
+  {t:"Respond to every review comment within 24h",due:"ongoing"},
+  {t:"Confirm all 3 orgs on the official GSoC list",due:"Feb 18"},
+  {t:"Email mentors: short, specific, PR links included",due:"Feb 18–28"},
+  {t:"Draft proposal + share with mentor for feedback",due:"by Mar 15"},
+  {t:"SUBMIT proposal (never on deadline day)",due:"Mar 15–25"}
+];
+function getTasks(){try{return JSON.parse(localStorage.getItem('gsocTasks')||'{}')}catch(e){return{}}}
+function renderTasks(){
+  const done=getTasks();
+  document.getElementById('tasks').innerHTML=TASKS.map((t,i)=>`
+    <label class="task ${done[i]?'done':''}">
+      <input type="checkbox" ${done[i]?'checked':''} onchange="toggleTask(${i})">
+      <span class="txt">${t.t}</span><span class="due">${t.d}</span>
+    </label>`).join('');
+  const n=Object.values(done).filter(Boolean).length;
+  document.getElementById('taskCount').textContent=`${n} / ${TASKS.length} done`;
+  document.getElementById('prog').style.width=(n/TASKS.length*100)+'%';
+}
+function toggleTask(i){const d=getTasks();d[i]=!d[i];localStorage.setItem('gsocTasks',JSON.stringify(d));renderTasks();}
+
+/* ---------- Resources hub ---------- */
+const CATS=["Competitive Programming","DSA & Interview Prep","System Design","Backend & Django","Python","Git & Open Source","GSoC & Programs","AI / LLM","CS Fundamentals"];
+const RESOURCES=[
+  {name:"CSES Problem Set",type:"Website",cost:"Free",cat:"Competitive Programming",url:"https://cses.fi/problemset/",desc:"The canonical ~300-problem ladder. Your road from Pupil to Specialist runs through here."},
+  {name:"Competitive Programmer's Handbook",type:"Book · PDF",cost:"Free",cat:"Competitive Programming",url:"https://cses.fi/book/book.pdf",desc:"Antti Laaksonen's free book — the standard CP text. Read chapters alongside CSES sections."},
+  {name:"cp-algorithms",type:"Website",cost:"Free",cat:"Competitive Programming",url:"https://cp-algorithms.com/",desc:"Algorithm encyclopedia with clean implementations. Your reference when a technique is new."},
+  {name:"Codeforces EDU",type:"Course",cost:"Free",cat:"Competitive Programming",url:"https://codeforces.com/edu",desc:"Official CF courses (segment trees, two pointers…) with practice problems."},
+  {name:"USACO Guide",type:"Website",cost:"Free",cat:"Competitive Programming",url:"https://usaco.guide/",desc:"Bronze→Platinum curriculum. Great for patching fundamental gaps."},
+  {name:"NeetCode Roadmap",type:"Website",cost:"Free",cat:"DSA & Interview Prep",url:"https://neetcode.io/roadmap",desc:"The visual 150-problem LeetCode path. Your interview-prep companion."},
+  {name:"Striver's A2Z DSA Sheet",type:"Website",cost:"Free",cat:"DSA & Interview Prep",url:"https://takeuforward.org/",desc:"The most-followed Indian interview prep path — pattern by pattern."},
+  {name:"System Design Primer",type:"Book · GitHub",cost:"Free",cat:"System Design",url:"https://github.com/donnemartin/system-design-primer",desc:"The free system-design bible. Start here before any paid course."},
+  {name:"ByteByteGo Blog",type:"Blog",cost:"Free",cat:"System Design",url:"https://blog.bytebytego.com/",desc:"Weekly system design case studies with clean architecture diagrams."},
+  {name:"Designing Data-Intensive Applications",type:"Book",cost:"Paid",cat:"System Design",url:"https://dataintensive.net/",desc:"Kleppmann's DDIA — the definitive backend/data book. Read after your next backend project."},
+  {name:"High Scalability Blog",type:"Blog",cost:"Free",cat:"System Design",url:"http://highscalability.com/",desc:"Architecture breakdowns of real systems at massive scale."},
+  {name:"Django Official Docs",type:"Docs",cost:"Free",cat:"Backend & Django",url:"https://docs.djangoproject.com/en/stable/",desc:"The best docs in web frameworks. Tutorial → polls app → Zulip-ready."},
+  {name:"Django REST Framework",type:"Docs",cost:"Free",cat:"Backend & Django",url:"https://www.django-rest-framework.org/",desc:"The API layer of your stack. Zulip and OpenWISP both live here."},
+  {name:"Test-Driven Development with Python",type:"Book · Online",cost:"Free",cat:"Backend & Django",url:"https://www.obeythetestinggoat.com/",desc:"Obey the Testing Goat — free online book teaching Django with TDD."},
+  {name:"Two Scoops of Django",type:"Book",cost:"Paid",cat:"Backend & Django",url:"https://twoscoopspress.com/",desc:"The community's favorite Django best-practices book."},
+  {name:"Docker — Get Started",type:"Docs",cost:"Free",cat:"Backend & Django",url:"https://docs.docker.com/get-started/",desc:"Containers 101 — needed for OpenWISP setup and real deployments."},
+  {name:"Official Python Docs",type:"Docs",cost:"Free",cat:"Python",url:"https://docs.python.org/3/",desc:"The language reference + tutorial. Bookmark it."},
+  {name:"Automate the Boring Stuff",type:"Book · Online",cost:"Free",cat:"Python",url:"https://automatetheboringstuff.com/",desc:"Free online book — practical Python for scripts and tooling."},
+  {name:"Real Python",type:"Website",cost:"Free",cat:"Python",url:"https://realpython.com/",desc:"Deep, well-edited tutorials on nearly every Python topic."},
+  {name:"Fluent Python (2nd ed.)",type:"Book",cost:"Paid",cat:"Python",url:"https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/",desc:"Ramalho's deep dive into idiomatic Python. Level: intermediate+."},
+  {name:"Learn Git Branching",type:"Interactive",cost:"Free",cat:"Git & Open Source",url:"https://learngitbranching.js.org/",desc:"Visualize branches, merges, rebases. Weekend 1 of the plan."},
+  {name:"Pro Git",type:"Book · PDF",cost:"Free",cat:"Git & Open Source",url:"https://git-scm.com/book/en/v2",desc:"The official Git book — free, including the PDF download."},
+  {name:"First Contributions",type:"Guide",cost:"Free",cat:"Git & Open Source",url:"https://firstcontributions.github.io/",desc:"Safe sandbox for your first real PR. 30 minutes, zero stakes."},
+  {name:"Open Source Guides",type:"Guide",cost:"Free",cat:"Git & Open Source",url:"https://opensource.guide/",desc:"GitHub's official guides on contributing and etiquette."},
+  {name:"GitHub Skills",type:"Course",cost:"Free",cat:"Git & Open Source",url:"https://skills.github.com/",desc:"Official short courses: Intro to GitHub, Markdown, PR reviews."},
+  {name:"Good First Issue",type:"Website",cost:"Free",cat:"Git & Open Source",url:"https://goodfirstissue.dev/",desc:"Aggregates beginner-friendly issues across popular repos."},
+  {name:"GSoC Official Site",type:"Website",cost:"Free",cat:"GSoC & Programs",url:"https://summerofcode.withgoogle.com/",desc:"Program home — this is where you apply in March."},
+  {name:"GSoC Timeline",type:"Docs",cost:"Free",cat:"GSoC & Programs",url:"https://developers.google.com/open-source/gsoc/timeline",desc:"Official dates. Re-read before planning anything around deadlines."},
+  {name:"GSoC Guide — Proposal Archive",type:"Website",cost:"Free",cat:"GSoC & Programs",url:"https://gsocguide.vercel.app/",desc:"Accepted proposals from past years — study the structure before writing yours."},
+  {name:"GSoC Organizations Data",type:"Website",cost:"Free",cat:"GSoC & Programs",url:"https://www.gsocorganizations.dev/",desc:"Every org since 2016 with slots per year — pick by odds, not fame."},
+  {name:"Zulip GSoC Wiki",type:"Docs",cost:"Free",cat:"GSoC & Programs",url:"https://github.com/zulip/zulip/wiki/Google-Summer-of-Code",desc:"Zulip's own application guide — read it twice before February."},
+  {name:"LFX Mentorship",type:"Website",cost:"Free",cat:"GSoC & Programs",url:"https://lfx.linuxfoundation.org/tools/mentorship/",desc:"The backup shot: Term 2 (Jun–Aug) applications ~April–May."},
+  {name:"Hugging Face NLP Course",type:"Course",cost:"Free",cat:"AI / LLM",url:"https://huggingface.co/learn/nlp-course",desc:"Transformers, tokenizers, fine-tuning — hands-on and free."},
+  {name:"fast.ai Practical Deep Learning",type:"Course",cost:"Free",cat:"AI / LLM",url:"https://course.fast.ai/",desc:"Top-down deep learning — working models from lesson 1."},
+  {name:"Karpathy — Zero to Hero",type:"Course",cost:"Free",cat:"AI / LLM",url:"https://karpathy.ai/zero-to-hero.html",desc:"Build GPT from scratch. The best LLM-internals course anywhere, free."},
+  {name:"CS50",type:"Course",cost:"Free",cat:"CS Fundamentals",url:"https://cs50.harvard.edu/x/",desc:"Harvard's legendary intro CS — free, with optional certificate."},
+  {name:"OSTEP — Operating Systems",type:"Book · PDF",cost:"Free",cat:"CS Fundamentals",url:"https://pages.cs.wisc.edu/~remzi/OSTEP/",desc:"OS concepts made readable. Free official PDF of the entire book."},
+  {name:"Beej's Guide to Network Programming",type:"Book · Online",cost:"Free",cat:"CS Fundamentals",url:"https://beej.us/guide/bgnet/",desc:"Sockets and networking, the fun way. Free."},
+  {name:"MIT — Mathematics for CS",type:"Course",cost:"Free",cat:"CS Fundamentals",url:"https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2017/",desc:"Proofs, probability, graphs — the math CP quietly tests."}
+];
+function getCustom(){try{return JSON.parse(localStorage.getItem('gsocCustomRes')||'[]')}catch(e){return[]}}
+function resCard(r){
+  return `<div class="res ${r.custom?'custom':''}">
+    ${r.custom?`<button class="del" onclick="delRes(${r.ci})">✕</button>`:''}
+    <div class="name"><a href="${r.url}" target="_blank" rel="noopener">${r.name} ↗</a></div>
+    <div class="badges"><span class="badge type">${r.type}</span><span class="badge ${r.cost==='Paid'?'paid':'free'}">${r.cost}</span></div>
+    ${r.desc?`<div class="desc">${r.desc}</div>`:''}
+  </div>`;
+}
+function renderRes(){
+  const custom=getCustom().map((c,i)=>({...c,custom:true,ci:i}));
+  const all=RESOURCES.concat(custom);
+  document.getElementById('resContainer').innerHTML=CATS.map(cat=>{
+    const items=all.filter(r=>r.cat===cat);
+    if(!items.length)return'';
+    return `<div class="cat"><h2>📁 ${cat}</h2><div class="res-grid">${items.map(resCard).join('')}</div></div>`;
+  }).join('');
+}
+function addRes(e){
+  e.preventDefault();
+  let url=document.getElementById('rUrl').value.trim();
+  if(!/^https?:\/\//.test(url))url='https://'+url;
+  const item={name:document.getElementById('rName').value.trim(),url:url,
+    cat:document.getElementById('rCat').value,cost:document.getElementById('rCost').value,
+    type:"Custom",desc:document.getElementById('rDesc').value.trim()};
+  const c=getCustom();c.push(item);
+  localStorage.setItem('gsocCustomRes',JSON.stringify(c));
+  document.getElementById('addForm').reset();
+  renderRes();return false;
+}
+function delRes(i){const c=getCustom();c.splice(i,1);localStorage.setItem('gsocCustomRes',JSON.stringify(c));renderRes();}
+
+/* ---------- Init ---------- */
+document.getElementById('rCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+renderTasks();renderRes();tickDates();
+</script>
+</body>
+</html>
