@@ -213,6 +213,17 @@
   .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
   .reveal.visible{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  /* ---------- GSoC section ---------- */
+  a.chip{color:var(--txt);text-decoration:none}
+  a.chip:hover{border-color:rgba(99,102,241,.5)}
+  .orgtag{display:inline-block;font-size:.68rem;padding:3px 11px;border-radius:999px;background:rgba(99,102,241,.16);color:#a5b4fc;margin-bottom:10px;letter-spacing:.06em}
+  .orgwhy{font-size:.85rem;color:var(--dim);margin:8px 0 12px}
+  .orgmove{font-size:.8rem;color:var(--cyan);font-weight:700}
+  .gsoc-tl{list-style:none}
+  .gsoc-tl li{font-size:.87rem;color:var(--dim);padding:7px 0 7px 22px;position:relative;border-bottom:1px solid var(--line)}
+  .gsoc-tl li:last-child{border:none}
+  .gsoc-tl li::before{content:'▸';position:absolute;left:0;color:var(--cyan)}
+  .gsoc-tl b{color:var(--txt)}
 </style>
 </head>
 <body>
@@ -223,7 +234,7 @@
   <span class="logo">◈ OPERATION: TOP DECILE</span>
   <div class="navlinks">
     <a href="#today">Today</a><a href="#dashboard">Stats</a><a href="#grind">Grind Map</a><a href="#ratings">Rating Wars</a>
-    <a href="#roadmap">Roadmap</a><a href="#deadlines">Deadlines</a><a href="#fuel">Fuel</a>
+    <a href="#roadmap">Roadmap</a><a href="#deadlines">Deadlines</a><a href="#fuel">Fuel</a><a href="#gsoc">GSoC</a>
   </div>
   <button class="gear" onclick="openSettings()">⚙ Setup</button>
 </div></nav>
@@ -395,6 +406,75 @@
   <div class="tl" id="timeline"></div>
 </div></section>
 
+<!-- GSoC -->
+<section id="gsoc" class="reveal">
+  <div class="wrap">
+    <div class="kicker">Open Source · GSoC 2027</div>
+    <h2>GSoC Command</h2>
+    <p class="sub">Depth in one repo beats sprinkling PRs across five. Three-org portfolio, first PR by Jan 10, cadence logged like everything else on this page.</p>
+    <div class="grid3">
+      <div class="card">
+        <span class="orgtag">Primary · Brand Name</span>
+        <div class="platname">Zulip<small>Python · Django · 100% test-coverage culture</small></div>
+        <p class="orgwhy">The org every mentor knows. Huge issue tracker, legendary onboarding docs. Hardest competition — but your stack matches exactly.</p>
+        <div class="orgmove">▸ First move: environment set up, one beginner-label PR by Jan 10.</div>
+      </div>
+      <div class="card">
+        <span class="orgtag">Secondary · Low Competition</span>
+        <div class="platname">OpenWISP<small>Python · Django · Ansible · Networking</small></div>
+        <p class="orgwhy">Same stack as Zulip, a fraction of the applicants. Smaller community = your PRs get noticed and remembered.</p>
+        <div class="orgmove">▸ First move: read the meta-issue, claim one open bug in January.</div>
+      </div>
+      <div class="card">
+        <span class="orgtag">Tertiary · Fits Your Brain</span>
+        <div class="platname">SymPy<small>Python · Computer Algebra · Math-heavy</small></div>
+        <p class="orgwhy">Math-focused org that rewards the same muscle you train on Codeforces. Fewer applicants than the web orgs.</p>
+        <div class="orgmove">▸ First move: run the test suite locally, claim one Easy-to-Fix issue.</div>
+      </div>
+    </div>
+    <div style="margin-top:26px">
+      <div class="kicker" style="margin-bottom:12px">Resource Hub</div>
+      <div class="chips">
+        <a class="chip" href="https://learngitbranching.js.org" target="_blank" rel="noopener">
+          <div class="nm">Learn Git Branching</div>
+          <div class="dt">Interactive git sandbox — rebase/merge fluency in 2 evenings</div>
+        </a>
+        <a class="chip" href="https://github.com/firstcontributions/first-contributions" target="_blank" rel="noopener">
+          <div class="nm">First Contributions</div>
+          <div class="dt">The training-wheels PR — do it once, fear of the flow is gone</div>
+        </a>
+        <a class="chip" href="https://opensource.guide" target="_blank" rel="noopener">
+          <div class="nm">Open Source Guide</div>
+          <div class="dt">Contributing etiquette · writing good issues · maintainer norms</div>
+        </a>
+        <a class="chip" href="https://goodfirstissue.dev" target="_blank" rel="noopener">
+          <div class="nm">Good First Issue</div>
+          <div class="dt">Searchable feed of beginner issues across all orgs</div>
+        </a>
+        <a class="chip" href="https://up-for-grabs.net" target="_blank" rel="noopener">
+          <div class="nm">Up For Grabs</div>
+          <div class="dt">Curated projects actively wanting contributors</div>
+        </a>
+        <a class="chip" href="https://summerofcode.withgoogle.com" target="_blank" rel="noopener">
+          <div class="nm">GSoC Official</div>
+          <div class="dt">Org list drops Feb–Mar · applications late Mar–Apr</div>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="margin-top:26px">
+      <div class="kicker" style="margin-bottom:12px">Contribution Timeline</div>
+      <ul class="gsoc-tl">
+        <li><b>Dec 26–31:</b> learngitbranching finished · first-contributions PR merged</li>
+        <li><b>Jan 1–10:</b> Zulip dev environment set up · first real PR submitted</li>
+        <li><b>Jan 11–31:</b> One PR/week on Zulip · read OpenWISP's meta-issue</li>
+        <li><b>Feb:</b> PRs merged across Zulip + OpenWISP · org list drops — confirm all three are in GSoC 2027</li>
+        <li><b>Mar:</b> Draft proposal to your top org's mentors · keep the PR cadence</li>
+        <li><b>Apr (window):</b> Final proposals — Zulip primary, OpenWISP + SymPy backups</li>
+      </ul>
+    </div>
+  </div>
+</section>
+  
 <!-- ============ DEADLINES ============ -->
 <section id="deadlines"><div class="wrap">
   <div class="reveal"><div class="kicker">Opportunities Calendar</div><h2>Critical Deadlines</h2>
