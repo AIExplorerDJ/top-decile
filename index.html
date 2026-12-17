@@ -224,6 +224,11 @@
   .gsoc-tl li:last-child{border:none}
   .gsoc-tl li::before{content:'▸';position:absolute;left:0;color:var(--cyan)}
   .gsoc-tl b{color:var(--txt)}
+  /* ---------- Others: DMOJ · CSES · SPOJ ---------- */
+  .otlink{display:block;font-size:.8rem;color:var(--dim);text-decoration:none;padding:7px 11px;border:1px solid var(--line);border-radius:9px;transition:.25s;margin-top:6px}
+  .otlink:hover{color:var(--txt);border-color:var(--cyan);transform:translateX(3px)}
+  .otbtns{display:flex;gap:8px;margin-top:14px}
+  .othint{font-size:.7rem;color:var(--dim);margin-top:10px}
 </style>
 </head>
 <body>
@@ -332,6 +337,24 @@
       <div class="barlabel"><span id="acProgTxt">rating baseline → target</span><span id="acPct">0%</span></div>
       <div class="err" id="acErr" style="display:none"></div>
     </div>
+    <!-- Others: DMOJ · CSES · SPOJ — manual log -->
+<div class="card" id="otCard">
+  <div class="plathead">
+    <div class="platname">Others<small>DMOJ · CSES · SPOJ</small></div>
+    <span class="livebadge" style="color:var(--cyan)">Manual</span>
+  </div>
+  <div class="bigrating" id="otToday">0</div>
+  <div class="frac">solved today</div>
+  <span class="rankchip" id="otTotal">0 logged all-time</span>
+  <a class="otlink" href="https://dmoj.ca/user/devanalyze" target="_blank" rel="noopener">DMOJ — devanalyze ↗</a>
+  <a class="otlink" href="https://cses.fi/user/367836" target="_blank" rel="noopener">CSES — user 367836 ↗</a>
+  <a class="otlink" href="https://www.spoj.com/users/devanalyze/" target="_blank" rel="noopener">SPOJ — @devanalyze ↗</a>
+  <div class="otbtns">
+    <button class="btn primary" onclick="logOther(1)">+1 solved</button>
+    <button class="btn" onclick="logOther(-1)">−1 undo</button>
+  </div>
+  <div class="othint">Counts toward today's ring, streak, heatmap & XP — same as CF/LC/AC.</div>
+</div>
   </div>
   <div class="radar reveal">
     <h4>◈ This Period's Radar — what the calendar says to do next</h4>
@@ -823,22 +846,40 @@ async function pullAC(){
   const maxRating = hist.length?Math.max(...hist.map(p=>p.r)):0;
   return {rating, maxRating, ac:info.accepted_count||0, points:info.rated_point_sum||0, hist, days};
 }
-
+/* ---------- Others: DMOJ · CSES · SPOJ (manual log) ---------- */
+function otMap(){ try{ return JSON.parse(localStorage.getItem('otd_ot')||'{}'); }catch(e){ return {}; } }
+function mergeOT(days){ const ot=otMap(); for(const k in ot){ const t=days[k]||{cf:0,lc:0,ac:0,ot:0}; t.ot=(t.ot||0)+(ot[k]||0); days[k]=t; } }
+function logOther(n){
+  const k=dkey(Date.now());
+  const ot=otMap();
+  ot[k]=Math.max(0,(ot[k]||0)+n);
+  if(ot[k]===0) delete ot[k];
+  localStorage.setItem('otd_ot',JSON.stringify(ot));
+  if(!ACT.loaded && Object.keys(ot).length) ACT.loaded=true;
+  buildDays(); computeStreaks();
+  renderToday(); renderHeatmap(); renderLevel(); renderBadges(); renderOT();
+}
+function renderOT(){
+  const ot=otMap(); let total=0; for(const k in ot) total+=ot[k];
+  $('otToday').textContent=ot[dkey(Date.now())]||0;
+  $('otTotal').textContent=total+' logged all-time';
+}
 /* ---------- merge + streaks ---------- */
-function buildDays(){
-  ACT.days={};
-  const merge = d => { if(!d) return; for(const k in d){ const t=ACT.days[k]||{cf:0,lc:0,ac:0}; t.cf+=d[k].cf||0; t.lc+=d[k].lc||0; t.ac+=d[k].ac||0; ACT.days[k]=t; } };
-  if(ACT.cf) merge(ACT.cf.days);
-  if(ACT.lc) merge(ACT.lc.days);
-  if(ACT.ac) merge(ACT.ac.days);
-  const tk = dkey(Date.now());
-  ACT.today = ACT.days[tk]||{cf:0,lc:0,ac:0};
-  ACT.todayCount = (ACT.today.cf||0)+(ACT.today.lc||0)+(ACT.today.ac||0);
-  ACT.todayHas = ACT.todayCount>0;
+function buildDays(){ 
+ ACT.days={}; 
+ const merge = d => { if(!d) return; for(const k in d){ const t=ACT.days[k]||{cf:0,lc:0,ac:0,ot:0}; t.cf+=d[k].cf||0; t.lc+=d[k].lc||0; t.ac+=d[k].ac||0; ACT.days[k]=t; } }; 
+ if(ACT.cf) merge(ACT.cf.days); 
+ if(ACT.lc) merge(ACT.lc.days); 
+ if(ACT.ac) merge(ACT.ac.days); 
+ mergeOT(ACT.days); 
+ const tk = dkey(Date.now()); 
+ ACT.today = ACT.days[tk]||{cf:0,lc:0,ac:0,ot:0}; 
+ ACT.todayCount = (ACT.today.cf||0)+(ACT.today.lc||0)+(ACT.today.ac||0)+(ACT.today.ot||0); 
+ ACT.todayHas = ACT.todayCount>0; 
 }
 function computeStreaks(){
   const days=ACT.days;
-  const tot = x => (x?(x.cf||0)+(x.lc||0)+(x.ac||0):0);
+  const tot = x => (x?(x.cf||0)+(x.lc||0)+(x.ac||0)+(x.ot||0):0);
   const has = dd => tot(days[dkey(dd.getTime())])>0;
   let cur=0; const d=new Date(); d.setHours(0,0,0,0);
   if(!has(d)) d.setDate(d.getDate()-1);
@@ -941,7 +982,7 @@ function renderHeatmap(){
     for(let w=0;w<weeks;w++){
       const d=new Date(start); d.setDate(d.getDate()+w*7+r);
       const k=dkey(d.getTime()), fut=d>today, day=days[k]||{};
-      const tot=(day.cf||0)+(day.lc||0)+(day.ac||0);
+      const tot=(day.cf||0)+(day.lc||0)+(day.ac||0)+(day.ot||0);
       html+=`<div class="hmcell ${fut?'fut':''}" style="background:${fut?'':heatColor(tot)}" data-k="${k}"></div>`;
     }
     html+=`</div>`;
@@ -950,7 +991,7 @@ function renderHeatmap(){
   if(ACT.loaded){
     let total365=0, active=0;
     const cutoff=Date.now()-365*864e5;
-    for(const k in days){ if(new Date(k)>=cutoff){ const x=days[k]; const t=(x.cf||0)+(x.lc||0)+(x.ac||0);
+    for(const k in days){ if(new Date(k)>=cutoff){ const x=days[k]; const t=(x.cf||0)+(x.lc||0)+(x.ac||0)+(x.ot||0);
       total365+=t; if(t>0) active++; } }
     $('heatStats').innerHTML=`Last 365 days: <b style="color:var(--green)">${total365} problems</b> · ${active} active days · longest streak <b style="color:var(--amber)">${ACT.longest}d</b> · current <b style="color:var(--cyan)">${ACT.streak}d</b>`;
   }
@@ -960,10 +1001,10 @@ function bindHeatTip(){
   grid.addEventListener('mousemove',e=>{
     const c=e.target.closest('.hmcell');
     if(!c||c.classList.contains('fut')){ tip.style.display='none'; return; }
-    const day=ACT.days[c.dataset.k]||{}; const cf=day.cf||0,lc=day.lc||0,ac=day.ac||0,tot=cf+lc+ac;
+    const day=ACT.days[c.dataset.k]||{}; const cf=day.cf||0,lc=day.lc||0,ac=day.ac||0,ot=day.ot||0,tot=cf+lc+ac+ot;
     tip.innerHTML=`<div style="color:var(--dim)">${fmtDate(c.dataset.k)}</div>
       <div class="ttot">${tot} problem${tot!==1?'s':''}</div>`+
-      (tot?`<div class="tbrk"><span style="color:#22d3ee">CF ${cf}</span><span style="color:#fbbf24">LC ${lc}</span><span style="color:#34d399">AC ${ac}</span></div>`
+            (tot?`<div class="tbrk"><span style="color:#22d3ee">CF ${cf}</span><span style="color:#fbbf24">LC ${lc}</span><span style="color:#34d399">AC ${ac}</span><span style="color:#a5b4fc">OT ${ot}</span></div>`
           :`<div style="color:var(--dim)">rest day</div>`);
     tip.style.display='block';
     tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-10)+'px';
@@ -983,7 +1024,7 @@ function renderToday(){
   if(!ACT.loaded){ msg.textContent='Syncing…'; msg.className='ringmsg togo'; }
   else if(n>=goal){ msg.textContent='MISSION COMPLETE ✓'; msg.className='ringmsg hit'; }
   else { msg.textContent=`${goal-n} to go — one problem at a time`; msg.className='ringmsg togo'; }
-  $('ringBrk').textContent=ACT.loaded?`${ACT.today.cf||0} CF · ${ACT.today.lc||0} LC · ${ACT.today.ac||0} AtCoder`:'';
+  $('ringBrk').textContent=ACT.loaded?`${ACT.today.cf||0} CF · ${ACT.today.lc||0} LC · ${ACT.today.ac||0} AtCoder · ${ACT.today.ot||0} Others`:'';
   $('heroStreak').textContent='🔥 '+(ACT.loaded?ACT.streak:'—');
   $('streakNum').textContent=ACT.loaded?ACT.streak:'—';
   $('streakSub').textContent='day streak';
@@ -995,7 +1036,7 @@ function renderToday(){
 function renderLevel(){
   if(!ACT.loaded){ return; }
   let total365=0; const cutoff=Date.now()-365*864e5;
-  for(const k in ACT.days){ if(new Date(k)>=cutoff){ const x=ACT.days[k]; total365+=(x.cf||0)+(x.lc||0)+(x.ac||0); } }
+    for(const k in ACT.days){ if(new Date(k)>=cutoff){ const x=ACT.days[k]; total365+=(x.cf||0)+(x.lc||0)+(x.ac||0)+(x.ot||0); } }
   const xp=total365*3+ACT.streak*10;
   let lvl=LEVELS[0], next=LEVELS[1];
   for(let i=0;i<LEVELS.length;i++){ if(xp>=LEVELS[i].xp){ lvl=LEVELS[i]; next=LEVELS[i+1]||null; } }
@@ -1192,7 +1233,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 /* ---------- boot ---------- */
 renderTimeline(); renderChips(); renderKPI(); renderRisks(); renderRadar();
 heroCountdowns(); renderQuote(); renderToday(); renderHeatmap(); renderBadges(); renderLevel();
-bindHeatTip();
+bindHeatTip(); renderOT();
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 typeLoop();
 loadActivity();
