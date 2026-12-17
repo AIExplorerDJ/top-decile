@@ -679,7 +679,7 @@ async function pullCF(){
   return {rating:u.rating||0, maxRating:u.maxRating||0, rank:u.rank||'unrated', hist:hp, days};
 }
 async function pullLC(){
-  const u = encodeURIComponent(CFG.lc), base='https://leetcode-stats.tashif.codes/'+u;
+  const u = encodeURIComponent(CFG.lc), base='https://leetcode-api-faisalshohag.vercel.app/'+u;
   const sum = await j(base);
   const d = Object.assign({}, sum, (sum.data||{}));
   if(d.totalSolved===undefined && d.currentRating===undefined) throw new Error('no data');
